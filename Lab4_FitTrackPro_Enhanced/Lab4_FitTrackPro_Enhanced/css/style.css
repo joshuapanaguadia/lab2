@@ -1,0 +1,298 @@
+/* =====================================================
+   Laboratory Exercise 4 - FitTrack Pro Enhanced Dashboard
+   Bootstrap 5 + Advanced JavaScript + Chart.js
+   ===================================================== */
+
+:root {
+  --bs-primary: #0d5c3e;
+  --bs-secondary: #1a936f;
+  --bs-success: #28a745;
+  --bs-info: #17a2b8;
+  --bs-warning: #f3a712;
+  --bs-danger: #dc3545;
+
+  --theme-primary: #0d5c3e;
+  --theme-secondary: #1a936f;
+  --theme-accent: #f3a712;
+  --theme-background: #f0f7f4;
+  --theme-light-accent: #d4ece4;
+  --theme-text: #1a2e24;
+  --theme-border: rgba(13, 92, 62, 0.12);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--theme-background);
+  color: var(--theme-text);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Login page retained from Laboratory Exercise 3 */
+.login-page {
+  background: linear-gradient(135deg, var(--theme-primary), var(--theme-secondary));
+  min-height: 100vh;
+}
+
+.login-card {
+  border: none;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+}
+
+.login-card .card-header {
+  background: linear-gradient(135deg, var(--theme-primary), var(--theme-secondary));
+  border-bottom: none;
+}
+
+.login-card .form-control:focus,
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--theme-secondary);
+  box-shadow: 0 0 0 0.2rem rgba(26, 147, 111, 0.18);
+}
+
+/* Navbar and sidebar */
+.navbar {
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar {
+  background-color: #fff !important;
+  border-right: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 2px 0 12px rgba(0, 0, 0, 0.04);
+  min-height: calc(100vh - 56px);
+}
+
+.sidebar .nav-link {
+  color: var(--theme-text);
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 4px;
+  font-weight: 500;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.sidebar .nav-link:hover {
+  background-color: var(--theme-light-accent);
+  color: var(--theme-primary);
+  transform: translateX(2px);
+}
+
+.sidebar .nav-link.active {
+  background-color: var(--theme-primary);
+  color: #fff !important;
+}
+
+.sidebar .nav-link.text-danger:hover {
+  background-color: #f8d7da;
+  color: #dc3545 !important;
+}
+
+/* Cards */
+.stat-card,
+.dashboard-card {
+  border: 1px solid var(--theme-border);
+  border-radius: 14px;
+  background-color: #fff;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.stat-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+.stat-icon {
+  opacity: 0.95;
+}
+
+.dashboard-card .card-header {
+  border-bottom-color: var(--theme-border);
+}
+
+/* Buttons */
+.btn-primary {
+  background-color: var(--theme-primary);
+  border-color: var(--theme-primary);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: var(--theme-secondary);
+  border-color: var(--theme-secondary);
+}
+
+.btn-outline-primary {
+  color: var(--theme-primary);
+  border-color: var(--theme-primary);
+}
+
+.btn-outline-primary:hover {
+  background-color: var(--theme-primary);
+  border-color: var(--theme-primary);
+}
+
+.btn-outline-light:hover {
+  color: var(--theme-primary);
+}
+
+/* Filters and table */
+.filter-panel {
+  background: linear-gradient(135deg, rgba(212, 236, 228, 0.72), rgba(240, 247, 244, 0.9));
+  border: 1px solid var(--theme-border);
+}
+
+.inventory-table thead th {
+  white-space: nowrap;
+  color: var(--theme-text);
+  font-weight: 650;
+}
+
+.inventory-table tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.inventory-table tr.low-stock-row > td {
+  background-color: rgba(243, 167, 18, 0.11);
+}
+
+.inventory-table tr.out-of-stock-row > td {
+  background-color: rgba(220, 53, 69, 0.08);
+}
+
+.search-highlight {
+  background-color: rgba(243, 167, 18, 0.35);
+  border-radius: 3px;
+  padding: 0 2px;
+}
+
+.status-badge {
+  display: inline-block;
+  min-width: 94px;
+  text-align: center;
+}
+
+/* Charts */
+.chart-wrapper {
+  position: relative;
+  min-height: 320px;
+}
+
+.chart-wrapper-wide {
+  min-height: 340px;
+}
+
+.chart-wrapper canvas {
+  max-height: 340px;
+}
+
+/* Alerts / notifications */
+#notificationArea {
+  position: fixed;
+  top: 76px;
+  right: 18px;
+  z-index: 1080;
+  width: min(360px, calc(100vw - 36px));
+}
+
+.live-notification {
+  animation: slideIn 0.25s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Responsive layout */
+@media (max-width: 991.98px) {
+  .chart-wrapper,
+  .chart-wrapper-wide {
+    min-height: 280px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .sidebar {
+    min-height: auto !important;
+    height: auto !important;
+    border-right: none;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  }
+
+  .sidebar .nav {
+    flex-direction: row;
+    gap: 4px;
+  }
+
+  .sidebar .nav-item {
+    flex: 1 1 auto;
+  }
+
+  .sidebar .nav-link {
+    text-align: center;
+    padding: 9px 10px;
+    font-size: 0.9rem;
+  }
+
+  .chart-wrapper,
+  .chart-wrapper-wide {
+    min-height: 250px;
+  }
+
+  #notificationArea {
+    top: 68px;
+    right: 10px;
+    width: calc(100vw - 20px);
+  }
+}
+
+@media (max-width: 575.98px) {
+  main {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+
+  .chart-wrapper,
+  .chart-wrapper-wide {
+    min-height: 230px;
+  }
+
+  .sidebar .nav-link i {
+    display: none;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--theme-secondary);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--theme-primary);
+}

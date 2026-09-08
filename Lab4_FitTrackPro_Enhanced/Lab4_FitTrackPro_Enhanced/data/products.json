@@ -1,0 +1,14 @@
+[
+  {"id":1,"sku":"FT-1001","name":"Treadmill Pro X200","category":"Cardio Equipment","quantity":8,"reorderLevel":3,"unitPrice":65000,"supplier":"ActiveGear PH","lastUpdated":"2026-09-08T09:15:00"},
+  {"id":2,"sku":"FT-1002","name":"Spin Exercise Bike","category":"Cardio Equipment","quantity":2,"reorderLevel":4,"unitPrice":28500,"supplier":"MotionWorks","lastUpdated":"2026-09-08T09:20:00"},
+  {"id":3,"sku":"FT-2001","name":"Adjustable Dumbbell Set","category":"Strength Equipment","quantity":18,"reorderLevel":8,"unitPrice":7800,"supplier":"IronCore Supply","lastUpdated":"2026-09-08T09:25:00"},
+  {"id":4,"sku":"FT-2002","name":"Cast Iron Kettlebell 16kg","category":"Strength Equipment","quantity":14,"reorderLevel":6,"unitPrice":2450,"supplier":"IronCore Supply","lastUpdated":"2026-09-08T09:30:00"},
+  {"id":5,"sku":"FT-3001","name":"Premium Yoga Mat","category":"Accessories","quantity":4,"reorderLevel":10,"unitPrice":1250,"supplier":"FlexLife","lastUpdated":"2026-09-08T09:35:00"},
+  {"id":6,"sku":"FT-3002","name":"Resistance Band Set","category":"Accessories","quantity":0,"reorderLevel":8,"unitPrice":850,"supplier":"FlexLife","lastUpdated":"2026-09-08T09:40:00"},
+  {"id":7,"sku":"FT-3003","name":"Training Gloves","category":"Accessories","quantity":20,"reorderLevel":7,"unitPrice":720,"supplier":"MotionWorks","lastUpdated":"2026-09-08T09:45:00"},
+  {"id":8,"sku":"FT-4001","name":"Foam Roller Pro","category":"Recovery","quantity":3,"reorderLevel":5,"unitPrice":980,"supplier":"RecoverRight","lastUpdated":"2026-09-08T09:50:00"},
+  {"id":9,"sku":"FT-4002","name":"Massage Gun Mini","category":"Recovery","quantity":7,"reorderLevel":3,"unitPrice":3650,"supplier":"RecoverRight","lastUpdated":"2026-09-08T09:55:00"},
+  {"id":10,"sku":"FT-5001","name":"Smart Fitness Watch","category":"Wearables","quantity":6,"reorderLevel":5,"unitPrice":5990,"supplier":"PulseTech","lastUpdated":"2026-09-08T10:00:00"},
+  {"id":11,"sku":"FT-6001","name":"Whey Protein 2lb","category":"Supplements","quantity":12,"reorderLevel":8,"unitPrice":1890,"supplier":"NutriFit","lastUpdated":"2026-09-08T10:05:00"},
+  {"id":12,"sku":"FT-6002","name":"Electrolyte Drink Mix","category":"Supplements","quantity":5,"reorderLevel":5,"unitPrice":650,"supplier":"NutriFit","lastUpdated":"2026-09-08T10:10:00"}
+]
