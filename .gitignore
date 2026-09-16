@@ -1,0 +1,9 @@
+/.phpunit.cache
+/node_modules
+/public/build
+/vendor
+.env
+.env.backup
+.phpunit.result.cache
+/storage/*.key
+/storage/logs/*.log
